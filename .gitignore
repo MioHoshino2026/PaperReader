@@ -1,0 +1,41 @@
+# Local Python environments
+.buildenv/
+.venv/
+venv/
+env/
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Build output and packaged application dependencies
+/build/
+/dist/
+/_internal/
+/*.exe
+/*.zip
+
+# Personal library database, notes, paths, and runtime logs
+/data/
+*.log
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Local editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.lnk
