@@ -9,6 +9,7 @@ def normalize_path(value):
 
 class Store:
     def __init__(self, path):
+        self.path = Path(path)
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
@@ -96,6 +97,12 @@ class Store:
     def update_read(self, pid, value):
         with self.db:
             self.db.execute('UPDATE papers SET is_read=? WHERE id=?', (int(value), pid))
+
+    def rename_paper(self, pid, name):
+        if not name.strip():
+            raise ValueError('名称不能为空')
+        with self.db:
+            self.db.execute('UPDATE papers SET name=? WHERE id=?', (name.strip(), pid))
 
     def save_notes(self, pid, notes):
         with self.db:
